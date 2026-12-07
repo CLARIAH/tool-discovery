@@ -1,5 +1,5 @@
-@prefix schema: <http://schema.org/> .
-@prefix codemeta: <https://codemeta.github.io/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix codemeta: <https://w3id.org/codemeta/terms/> .
 @prefix clariah: <https://www.clariah.nl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -197,7 +197,7 @@ clariah:SoftwareSourceCodeShape a sh:NodeShape ;
         sh:message "An interface type *SHOULD* be expressed: Software source code should define one or more target products that are the resulting software applications offering specific interfaces" ; #strongly diverging from schema.org definition!!  (see https://github.com/codemeta/codemeta/issues/267)
     ] ,
     [
-        sh:path schema:softwareHelp ;
+        sh:path [ sh:alternativePath ( codemeta:documentation schema:softwareHelp ) ] ;
         sh:or (
             [ sh:class schema:WebSite ]
             [ sh:class schema:WebPage ]
