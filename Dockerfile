@@ -3,7 +3,11 @@ ARG BASETAG=latest
 FROM proycon/codemeta-harvester:$BASETAG
 
 ENV GIT_TERMINAL_PROMPT=0
+# The uploader is disabled by default, if you enable it, you must also set a different password AT IMAGE BUILD-TIME
 ENV UPLOADER=0
+#nginx level auth
+ARG nginx_user='user'
+ARG nginx_pass='SET-THIS-IF-YOU-USE-THE-UPLOADER'
 #you may set this to something like: git+https://github.com/proycon/codemeta-server.git@master  if you want to use a development version of codemetapy instead of the latest release
 ARG CODEMETASERVER_VERSION="stable"
 ARG CODEMETA2HTML_VERSION="stable"
@@ -28,9 +32,6 @@ RUN apk add nginx ca-certificates runit cronie rsync py3-dotenv apache2-utils gc
 
 # Patch to set proper mimetype for logs
 RUN sed -i 's/txt;/txt log;/' /etc/nginx/mime.types
-#nginx level auth
-ARG nginx_user='user'
-ARG nginx_pass='Gue33mypa33!'
 RUN htpasswd -c -b /etc/nginx/.htpasswd $nginx_user $nginx_pass
 #copy additional static resources
 COPY static/* /var/www/static/
